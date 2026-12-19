@@ -1,0 +1,23 @@
+name: Sync Upstream
+
+on:
+  schedule:
+    # 每天 UTC 00:00（北京时间 08:00）自动执行一次
+    - cron: '0 0 * * *'
+  # 允许在 Actions 页面手动点按钮立即同步
+  workflow_dispatch:
+
+permissions:
+  # 仅授予仓库内容读写权限，绝不授予额外权限
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork with upstream
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # 如果你的默认分支是 master，把下面的 main 改成 master
+          gh repo sync "${{ github.repository }}" -b main
